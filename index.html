@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Wardiere AI | Умный fashion-tech магазин</title>
+    <!-- Font Awesome Icons (v6 free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: современные шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #e5e7eb;
+            scroll-behavior: smooth;
+        }
+
+        /* Цветовая схема: черный фон / акценты синий #2563eb, #1e40af */
+        :root {
+            --dark-bg: #000000;
+            --card-bg: #0a0a0a;
+            --border-dim: #1f2937;
+            --accent-blue: #3b82f6;
+            --accent-deep: #1e3a8a;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER / навигация */
+        header {
+            background: #000000;
+            border-bottom: 1px solid var(--border-dim);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-blue);
+        }
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.6rem;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: var(--accent-blue);
+            color: black;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 50%;
+            padding: 2px 6px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* Hero секция */
+        .hero {
+            padding: 70px 0 50px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-dim);
+        }
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        .btn-primary {
+            background: var(--accent-blue);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(59,130,246,0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent-blue);
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: var(--accent-blue);
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: rgba(59,130,246,0.1);
+        }
+
+        /* Каталог товаров */
+        .section-title {
+            font-size: 2rem;
+            margin: 50px 0 24px 0;
+            font-weight: 600;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 20px;
+        }
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 50px;
+        }
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-dim);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-blue);
+        }
+        .product-img {
+            background: #111827;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--accent-blue);
+        }
+        .product-info {
+            padding: 20px;
+        }
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin: 8px 0 12px;
+            line-height: 1.4;
+        }
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin: 12px 0;
+        }
+        .add-to-cart {
+            width: 100%;
+            background: #1f2937;
+            border: none;
+            padding: 10px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .add-to-cart:hover {
+            background: var(--accent-blue);
+        }
+
+        /* Корзина - модальное окно */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .cart-content {
+            background: #0f0f12;
+            border-radius: 28px;
+            max-width: 500px;
+            width: 90%;
+            padding: 28px;
+            border: 1px solid #2d3748;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .close-cart {
+            position: absolute;
+            top: 18px;
+            right: 24px;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 16px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #2d3748;
+        }
+        .cart-total {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .order-btn {
+            background: var(--accent-blue);
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Чат виджет + форма обратной связи (Telegram + email) */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 200;
+        }
+        .chat-toggle {
+            background: var(--accent-blue);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.5);
+            transition: 0.2s;
+        }
+        .chat-panel {
+            display: none;
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 320px;
+            background: #0c0c10;
+            border-radius: 24px;
+            border: 1px solid #2d3748;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+            flex-direction: column;
+            gap: 16px;
+        }
+        .chat-panel h4 {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            border-bottom: 1px solid #2d3748;
+            padding-bottom: 8px;
+        }
+        .chat-panel input, .chat-panel textarea {
+            background: #1a1c23;
+            border: 1px solid #374151;
+            padding: 12px;
+            border-radius: 20px;
+            color: white;
+            width: 100%;
+            font-family: inherit;
+        }
+        .telegram-btn {
+            background: #0088cc;
+            text-align: center;
+            padding: 10px;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .chat-send {
+            background: var(--accent-blue);
+            border: none;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 4px;
+            cursor: pointer;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-dim);
+            margin-top: 60px;
+            padding: 40px 0 30px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        .footer-contacts {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; }
+            .hero h2 { font-size: 2rem; }
+            .container { padding: 0 16px; }
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: #1e293b;
+            padding: 12px 20px;
+            border-radius: 40px;
+            border-left: 4px solid var(--accent-blue);
+            z-index: 300;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>WARDIERE</h1>
+                <p>AI fashion-tech</p>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active" id="homeLink">Магазин</a>
+                <a href="#" id="catalogLink">Каталог</a>
+                <a href="#" id="contactsLink">Контакты</a>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <!-- Hero секция с заголовком и подзаголовком -->
+        <div class="hero" id="heroSection">
+            <h2>«Wardiere — стиль, который понимает тебя»</h2>
+            <p>«ИИ подбирает одежду, которая подходит именно тебе — быстро, удобно и без лишних поисков»</p>
+            <button class="btn-primary" id="exploreCatalogBtn">Исследовать каталог</button>
+        </div>
+
+        <!-- Описание компании -->
+        <div id="aboutSection" style="background: #04040a; border-radius: 28px; padding: 32px; margin-bottom: 20px; border: 1px solid #1f2937;">
+            <h3 style="font-size: 1.6rem; margin-bottom: 16px;">О нас</h3>
+            <p style="line-height: 1.5; color: #d1d5db;">Wardiere, Inc. — современный fashion-tech сервис, который использует искусственный интеллект для подбора одежды и создания персонального стиля. Мы анализируем предпочтения, тренды и особенности внешности, чтобы помочь каждому выглядеть уверенно и современно.<br>Наша цель — сделать онлайн-шопинг проще, быстрее и умнее.</p>
+        </div>
+
+        <!-- Каталог товаров -->
+        <div id="catalogSection">
+            <div class="section-title">🔥 AI-подборки • Ограниченная коллекция</div>
+            <div class="catalog-grid" id="productsGrid"></div>
+        </div>
+    </div>
+</main>
+
+<!-- Модальная корзина -->
+<div id="cartModal" class="cart-modal">
+    <div class="cart-content">
+        <span class="close-cart" id="closeCartBtn">&times;</span>
+        <h3>Ваша корзина 🛍️</h3>
+        <div id="cartItemsList"></div>
+        <div class="cart-total" id="cartTotal">Итого: 0 ₸</div>
+        <button class="order-btn" id="checkoutBtn">Оформить заказ</button>
+        <p style="font-size: 12px; margin-top: 12px;">*имитация заказа, данные не сохраняются</p>
+    </div>
+</div>
+
+<!-- Чат виджет (telegram + форма email) -->
+<div class="chat-widget">
+    <div class="chat-toggle" id="chatToggleBtn">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+    <div class="chat-panel" id="chatPanel">
+        <h4><i class="fab fa-telegram"></i> Связь с нами</h4>
+        <a href="https://t.me/wardiere_support" target="_blank" class="telegram-btn"><i class="fab fa-telegram"></i> Написать в Telegram</a>
+        <hr style="border-color:#2d3748;">
+        <p style="font-size: 0.8rem;">Или оставьте сообщение:</p>
+        <input type="text" id="chatName" placeholder="Ваше имя">
+        <input type="email" id="chatEmail" placeholder="Email">
+        <textarea id="chatMsg" rows="2" placeholder="Сообщение..."></textarea>
+        <button class="chat-send" id="sendMsgBtn">Отправить</button>
+        <div id="chatResponse" style="font-size: 0.8rem; color:#93c5fd;"></div>
+    </div>
+</div>
+
+<footer id="contactsFooter">
+    <div class="container">
+        <div class="footer-contacts">
+            <span><i class="fas fa-envelope"></i> hello@wardiere.ai</span>
+            <span><i class="fas fa-phone-alt"></i> +7 (700) 555-21-09</span>
+            <span><i class="fab fa-instagram"></i> @wardiere.style</span>
+            <span><i class="fab fa-telegram"></i> @wardiere_support</span>
+            <span><i class="fab fa-tiktok"></i> @wardiere.ai5</span>
+        </div>
+        <p>© 2025 Wardiere, Inc. — стиль, созданный искусственным интеллектом.</p>
+    </div>
+</footer>
+
+<script>
+    // ---------- ТОВАРЫ (каталог) ----------
+    const products = [
+        { id: 1, name: "AI Smart Блейзер", desc: "Анализ пропорций и посадки, синий микрофибер", price: 49900, icon: "fa-user-tie" },
+        { id: 2, name: "Нейро-Футболка", desc: "Хлопок, подбор тона по вашему цветотипу", price: 12900, icon: "fa-tshirt" },
+        { id: 3, name: "Кеды 'Neural Fit'", desc: "Умная подошва + рекомендации по стилю", price: 35900, icon: "fa-shoe-prints" },
+        { id: 4, name: "Пальто 'Deep Blue'", desc: "Шерсть/кашемир, искусственный интеллект сочетаемости", price: 89900, icon: "fa-vest" },
+        { id: 5, name: "Джинсы 'Algorithm'", desc: "Идеальная посадка под любую фигуру", price: 27900, icon: "fa-shopping-cart" },
+        { id: 6, name: "Сумка-шоппер 'AI Vision'", desc: "Минимализм + технологичный дизайн", price: 24900, icon: "fa-bag-shopping" }
+    ];
+
+    let cart = []; 
+
+    // Вспомогательные функции
+    function showToast(message) {
+        let toast = document.querySelector('.toast-msg');
+        if(toast) toast.remove();
+        toast = document.createElement('div');
+        toast.className = 'toast-msg';
+        toast.innerHTML = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+
+    function saveCartToLocal() {
+        localStorage.setItem('wardiere_cart', JSON.stringify(cart));
+    }
+
+    function loadCartFromLocal() {
+        const saved = localStorage.getItem('wardiere_cart');
+        if(saved) {
+            try {
+                cart = JSON.parse(saved);
+                updateCartUI();
+            } catch(e) {}
+        }
+    }
+
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if(!product) return;
+        const existing = cart.find(item => item.id === productId);
+        if(existing) {
+            existing.quantity++;
+        } else {
+            cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+        }
+        updateCartUI();
+        showToast(`✅ ${product.name} добавлен в корзину`);
+        saveCartToLocal();
+    }
+
+    function updateCartUI() {
+        const countSpan = document.getElementById('cartCount');
+        const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        if(countSpan) countSpan.innerText = totalCount;
+        renderCartModal();
+    }
+
+    function renderCartModal() {
+        const cartItemsDiv = document.getElementById('cartItemsList');
+        const totalSpan = document.getElementById('cartTotal');
+        if(!cartItemsDiv) return;
+        if(cart.length === 0) {
+            cartItemsDiv.innerHTML = '<p style="text-align:center; color:#9ca3af;">Корзина пуста</p>';
+            if(totalSpan) totalSpan.innerText = `Итого: 0 ₸`;
+            return;
+        }
+        let html = '';
+        let total = 0;
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            html += `
+                <div class="cart-item">
+                    <div><strong>${item.name}</strong><br>${item.price.toLocaleString()} ₸ x ${item.quantity}</div>
+                    <div>${itemTotal.toLocaleString()} ₸ <button style="background:none; border:none; color:#ef4444; margin-left:12px; cursor:pointer;" class="remove-item" data-id="${item.id}"><i class="fas fa-trash-alt"></i></button></div>
+                </div>
+            `;
+        });
+        cartItemsDiv.innerHTML = html;
+        if(totalSpan) totalSpan.innerText = `Итого: ${total.toLocaleString()} ₸`;
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.getAttribute('data-id'));
+                cart = cart.filter(item => item.id !== id);
+                updateCartUI();
+                saveCartToLocal();
+                showToast('🗑 Товар удалён');
+            });
+        });
+    }
+
+    function renderCatalog() {
+        const grid = document.getElementById('productsGrid');
+        if(!grid) return;
+        grid.innerHTML = '';
+        products.forEach(prod => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-img"><i class="fas ${prod.icon} fa-3x"></i></div>
+                <div class="product-info">
+                    <div class="product-title">${prod.name}</div>
+                    <div class="product-desc">${prod.desc}</div>
+                    <div class="price">${prod.price.toLocaleString()} ₸</div>
+                    <button class="add-to-cart" data-id="${prod.id}"><i class="fas fa-plus-circle"></i> В корзину</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.getAttribute('data-id'));
+                addToCart(id);
+            });
+        });
+    }
+
+    // Модальное окно корзины
+    const cartModal = document.getElementById('cartModal');
+    const cartIconBtn = document.getElementById('cartIcon');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    cartIconBtn.addEventListener('click', () => {
+        renderCartModal();
+        cartModal.style.display = 'flex';
+    });
+    closeCartBtn.addEventListener('click', () => cartModal.style.display = 'none');
+    window.addEventListener('click', (e) => { if(e.target === cartModal) cartModal.style.display = 'none'; });
+
+    // Оформление заказа
+    document.getElementById('checkoutBtn')?.addEventListener('click', () => {
+        if(cart.length === 0) {
+            showToast('Корзина пуста, добавьте товары');
+            return;
+        }
+        showToast('✨ Спасибо за заказ! Наш AI-стилист свяжется с вами в ближайшее время.');
+        cart = [];
+        updateCartUI();
+        saveCartToLocal();
+        cartModal.style.display = 'none';
+    });
+
+    // Чат логика
+    const chatToggle = document.getElementById('chatToggleBtn');
+    const chatPanel = document.getElementById('chatPanel');
+    chatToggle.addEventListener('click', () => {
+        if(chatPanel.style.display === 'flex') chatPanel.style.display = 'none';
+        else chatPanel.style.display = 'flex';
+    });
+    document.getElementById('sendMsgBtn')?.addEventListener('click', () => {
+        const name = document.getElementById('chatName').value.trim();
+        const email = document.getElementById('chatEmail').value.trim();
+        const msg = document.getElementById('chatMsg').value.trim();
+        if(!name || !email || !msg) {
+            document.getElementById('chatResponse').innerHTML = '⚠️ Заполните имя, email и сообщение';
+            return;
+        }
+        if(!email.includes('@')) {
+            document.getElementById('chatResponse').innerHTML = '⚠️ Введите корректный email';
+            return;
+        }
+        // Имитация отправки + автоответ
+        document.getElementById('chatResponse').innerHTML = '📨 Спасибо! Мы свяжемся с вами в течение 15 минут.';
+        document.getElementById('chatName').value = '';
+        document.getElementById('chatEmail').value = '';
+        document.getElementById('chatMsg').value = '';
+        setTimeout(() => {
+            document.getElementById('chatResponse').innerHTML = '';
+        }, 4000);
+    });
+
+    // Навигация плавная и скролл
+    document.getElementById('catalogLink')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('contactsLink')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('contactsFooter').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('homeLink')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('exploreCatalogBtn')?.addEventListener('click', () => {
+        document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Инициализация
+    renderCatalog();
+    loadCartFromLocal();
+    updateCartUI();
+</script>
+</body>
+</html>
